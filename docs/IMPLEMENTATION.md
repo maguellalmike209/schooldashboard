@@ -1078,6 +1078,18 @@ Release remains separate.
 
 ---
 
+# 42B. Optional foreground team
+
+The explicit `$icm-team` workflow uses repository-local role definitions
+for a sole builder, independent verifier and conditional risk review.
+See [the manager guide](../icm/guides/FOREGROUND_TEAM.md) for scope,
+measurement and limits. The local handoff helper checks brief, Git and
+evidence consistency. It cannot launch agents or establish permissions,
+actor identity, integration or Release. Live role discovery depends on the
+client and trusted-project configuration. The SD-018 inspector is unchanged.
+
+---
+
 # 43. Current Security Posture Summary
 
 At the current implementation boundary:

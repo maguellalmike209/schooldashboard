@@ -1,0 +1,6 @@
+interface:
+  display_name: "ICM team"
+  short_description: "Delegate one foreground task and review its evidence"
+  default_prompt: "Use $icm-team for the single bounded outcome in my request."
+policy:
+  allow_implicit_invocation: false
