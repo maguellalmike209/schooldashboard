@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { buildShadowCatalog } from './shadow-catalog.mjs';
 import { replayCatalog } from '../../scripts/icm-next/shadow-replay.mjs';
@@ -38,7 +39,8 @@ describe('35 frozen substantive shadow comparisons', () => {
     assert.equal(byId.C25.next.decision, 'MILESTONE_NEEDS_WORK');
   });
   it('P06 old root and inspector remain functional; P07 replay makes no source or Git mutation', () => {
-    const paths = ['AGENTS.md', 'CONTEXT.md', 'scripts/icm-automation/core.mjs', '.git/HEAD'];
+    const headPath = execFileSync('git', ['rev-parse', '--git-path', 'HEAD'], { encoding: 'utf8' }).trimEnd();
+    const paths = ['AGENTS.md', 'CONTEXT.md', 'scripts/icm-automation/core.mjs', headPath];
     const before = paths.map(x => readFileSync(x).toString('hex'));
     assert.equal(inspectState(fixtures[0].legacy).state, 'SELECT');
     replayCatalog(fixtures);
